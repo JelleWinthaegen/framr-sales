@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://mgjmsliuthsqetyewytf.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Framr.One Sales</title>
+<link rel="icon" href="icoon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Questrial&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<header class="balk" id="balk" hidden>
+  <span class="merk"><span class="woord">Framr<b>.One</b></span> <small>Sales</small></span>
+  <nav class="menu" aria-label="Menu">
+    <a href="#vandaag" data-scherm="vandaag"><i class="streep"></i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/></svg><span>Vandaag</span><span class="aantal" id="aantal-vandaag"></span></a>
+    <a href="#leads" data-scherm="leads"><i class="streep"></i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg><span>Leads</span></a>
+    <a href="#cijfers" data-scherm="cijfers"><i class="streep"></i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg><span>Cijfers</span></a>
+  </nav>
+  <div class="account">
+    <span class="wie" id="wie"></span>
+    <button class="actie" id="knop-wachtwoord">Wachtwoord</button>
+    <button class="actie" id="knop-uit">Uitloggen</button>
+  </div>
+</header>
+
+<main id="inlog" class="inlog" hidden>
+  <form id="inlogform">
+    <span class="merk"><span class="woord">Framr<b>.One</b></span> <small>Sales</small></span>
+    <label>E-mailadres <input type="email" id="mail" autocomplete="username" required></label>
+    <label>Wachtwoord <input type="password" id="wachtwoord" autocomplete="current-password" required></label>
+    <p class="fout" id="inlogfout" role="alert"></p>
+    <button class="knop" id="knop-in">Inloggen</button>
+  </form>
+</main>
+
+<div id="werk" class="werk" hidden>
+  <p class="melding" id="melding" role="status" hidden></p>
+  <main id="scherm-vandaag" hidden>
+    <header class="paginakop"><p class="eyebrow">Vandaag</p><h1>Wie nu aan de beurt is.</h1></header>
+    <div class="tellers" id="team"></div>
+    <div id="werklijst"></div>
+  </main>
+  <main id="scherm-leads" hidden>
+    <header class="paginakop"><p class="eyebrow">Leads</p><h1>Alle bedrijven die we kennen.</h1></header>
+    <div class="tellers kiesbaar" id="tegels" role="group" aria-label="Bereikbaar via"></div>
+    <div class="blokkop"><h2 id="lijstkop">Bedrijven</h2><span class="maatje" id="aantal" aria-live="polite"></span><button type="button" class="actie rechts" id="wis" hidden>Wis alle filters</button></div>
+    <div class="zoekbalk">
+      <input type="search" id="zoek" placeholder="Zoek op naam, plaats, eigenaar of nummer" aria-label="Zoeken" autocomplete="off">
+      <select id="soort" aria-label="Soort bedrijf"></select>
+      <select id="orde" aria-label="Volgorde"></select>
+    </div>
+    <div class="snel" id="snel" role="group" aria-label="Snel kiezen"></div>
+    <div class="filterrij" id="filters" role="group" aria-label="Filters"></div>
+    <p class="hint" id="onderkop" role="status"></p>
+    <div class="tabelkop" id="tabelkop" aria-hidden="true"><span>Bedrijf</span><span>Past bij ons</span><span>Bereikbaar via</span><span>Google</span><span>Contact</span></div>
+    <div id="lijst" class="lijst"></div>
+    <button class="knop open" id="meer" hidden>Meer tonen</button>
+  </main>
+  <main id="scherm-cijfers" hidden>
+    <header class="paginakop"><p class="eyebrow">Cijfers</p><h1>Wat onze berichten opleveren.</h1></header>
+    <div class="zoekbalk"><select id="weken" aria-label="Periode"></select></div>
+    <div id="cijferblok"></div>
+  </main>
+</div>
+
+<dialog id="detail" aria-labelledby="detail-naam"></dialog>
+<dialog id="wissel" aria-labelledby="wissel-kop">
+  <form id="wisselform">
+    <h2 id="wissel-kop">Nieuw wachtwoord</h2>
+    <label>Minstens 12 tekens <input type="password" id="nieuw" autocomplete="new-password" minlength="12" required></label>
+    <p class="fout" id="wisselfout" role="alert"></p>
+    <div class="rij"><button type="button" class="knop open" id="wissel-dicht">Annuleren</button><button class="knop">Opslaan</button></div>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
